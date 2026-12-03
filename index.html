@@ -15,17 +15,18 @@
   --ink:#1f1f1f;
   --dark:#182a20;
   --lime:#c9f24b;
-  --teal:#2e6b74;
   --terra:#c0512f;
   --red:#c0392b;
   --salmon:#e08561;
-  --blue:#4a7fa5;
-  --steel:#7f9cb4;
+  --steel:#4a7fa5;
+  --steel-dark:#3a6b8c;
   --steel-line:#52708a;
   --teal-text:#2b7a8f;
   --muted-dark:#9db0a3;
   --muted-light:#5a5a52;
   --mono:'JetBrains Mono',monospace;
+  --grid-light:rgba(22,36,29,.06);
+  --grid-dark:rgba(255,255,255,.05);
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
@@ -35,8 +36,8 @@ body{
   color:var(--ink);
   line-height:1.55;
   background-image:
-    linear-gradient(rgba(22,36,29,.06) 1px,transparent 1px),
-    linear-gradient(90deg,rgba(22,36,29,.06) 1px,transparent 1px);
+    linear-gradient(var(--grid-light) 1px,transparent 1px),
+    linear-gradient(90deg,var(--grid-light) 1px,transparent 1px);
   background-size:44px 44px;
 }
 a{color:inherit;text-decoration:none}
@@ -87,9 +88,9 @@ header{
 }
 .hero-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
 .hero-card{background:var(--paper);border:1px solid #d9d5c8;padding:18px 20px}
-.hero-card .num{font-size:10px;font-weight:600;letter-spacing:1.4px;color:var(--blue);text-transform:uppercase}
+.hero-card .num{font-size:10px;font-weight:600;letter-spacing:1.4px;color:var(--steel);text-transform:uppercase}
 .hero-card h3{font-size:18px;font-weight:600;margin-top:8px}
-.hero-img{position:relative;box-shadow:16px 16px 0 var(--teal)}
+.hero-img{position:relative;box-shadow:18px 18px 0 var(--steel)}
 .hero-img img{width:100%;height:330px;object-fit:cover}
 .sparkle{position:absolute;bottom:14px;right:16px;color:#fff;font-size:16px;text-shadow:0 0 6px rgba(0,0,0,.4)}
 
@@ -98,19 +99,25 @@ header{
   background-color:var(--dark);color:var(--cream);
   padding:90px 0 100px;
   background-image:
-    linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),
-    linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);
+    linear-gradient(var(--grid-dark) 1px,transparent 1px),
+    linear-gradient(90deg,var(--grid-dark) 1px,transparent 1px);
   background-size:44px 44px;
 }
 .tag-lime{
-  display:inline-block;background:var(--lime);color:var(--dark);
+  display:inline-block;
+  background:transparent;
+  border:1px solid var(--lime);color:var(--lime);
   font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:1.2px;
   padding:6px 10px;margin-bottom:26px;
 }
 .diagnosis h2{font-size:50px;font-weight:700;letter-spacing:-.5px;line-height:1.15;margin-bottom:22px}
 .diagnosis .lead{font-size:17px;color:var(--muted-dark);max-width:620px;margin-bottom:56px}
 .stages{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
-.stage{border:1px solid #3c4f43;padding:28px 26px}
+.stage{
+  background:rgba(255,255,255,.055);
+  border:1px solid rgba(255,255,255,.14);
+  padding:28px 26px;
+}
 .stage-tag{
   display:inline-block;font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:1px;
   padding:4px 9px;margin-bottom:22px;
@@ -119,7 +126,7 @@ header{
 .stage-tag.s3{background:var(--lime);color:var(--dark)}
 .stage h3{font-size:24px;font-weight:600;margin-bottom:14px}
 .stage p{font-size:15px;color:var(--muted-dark);line-height:1.6;margin-bottom:24px}
-.stage ul{list-style:none;border-top:1px dashed #4a5a50;padding-top:16px}
+.stage ul{list-style:none;border-top:1px dashed rgba(255,255,255,.22);padding-top:16px}
 .stage li{
   font-family:var(--mono);font-size:13px;color:var(--lime);
   padding:5px 0;
@@ -129,7 +136,9 @@ header{
 /* ============ VALUES ============ */
 .values{padding:100px 0 90px}
 .tag-steel{
-  display:inline-block;background:var(--steel);color:#fff;
+  display:inline-block;
+  background:rgba(74,127,165,.22);
+  color:var(--steel-dark);
   border:1px solid var(--steel-line);
   font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:1.2px;
   padding:6px 10px;margin-bottom:26px;
@@ -145,7 +154,7 @@ header{
 }
 .val-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:26px}
 .val-num{
-  background:var(--blue);color:#fff;
+  background:var(--steel);color:#fff;
   font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:1px;
   padding:4px 9px;
 }
@@ -154,7 +163,11 @@ header{
 .val-card p{font-size:15px;color:var(--muted-light);line-height:1.6}
 
 /* ============ SHOWCASE ============ */
-.showcase{padding:70px 0 90px;border-top:1px solid var(--dark)}
+.showcase{
+  padding:70px 0 90px;
+  background-color:rgba(74,127,165,.10);
+  border-top:1px solid var(--dark);
+}
 .show-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:26px}
 .show-card{
   background:var(--card-cream);
@@ -176,11 +189,13 @@ header{
   box-shadow:20px 20px 0 var(--terra);
 }
 .about-img img{width:100%;height:440px;object-fit:cover}
-.tag-line{
-  display:inline-block;
-  background:#e4ded2;border:1px solid var(--dark);
+.tag-bar{
+  display:block;width:100%;
+  background:rgba(74,127,165,.18);
+  border:1px solid var(--steel-line);
+  color:var(--steel-dark);
   font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:1.2px;
-  padding:6px 10px;margin-bottom:22px;
+  padding:8px 12px;margin-bottom:22px;
 }
 .about h2{font-size:42px;font-weight:700;letter-spacing:-.4px;margin-bottom:10px}
 .about .role{font-size:14px;font-weight:700;letter-spacing:1.4px;color:var(--red);text-transform:uppercase;margin-bottom:26px}
@@ -198,8 +213,8 @@ footer{
   background-color:var(--dark);color:var(--cream);
   padding:70px 0 30px;
   background-image:
-    linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),
-    linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);
+    linear-gradient(var(--grid-dark) 1px,transparent 1px),
+    linear-gradient(90deg,var(--grid-dark) 1px,transparent 1px);
   background-size:44px 44px;
 }
 .foot-grid{display:grid;grid-template-columns:1.2fr 1fr;gap:40px;margin-bottom:44px}
@@ -210,7 +225,7 @@ footer{
 .foot-right .langs{font-size:12px;font-weight:700;letter-spacing:1.4px;margin-bottom:16px}
 .foot-right .langs span{margin-left:22px}
 .foot-right .langs span:first-child{margin-left:0}
-.foot-right p{font-size:13px;color:var(--muted-dark);margin-left:auto}
+.foot-right p{font-size:13px;color:var(--muted-dark)}
 .foot-bottom{border-top:1px solid rgba(255,255,255,.15);padding-top:24px;font-size:12px;color:#7a8a7e}
 
 @media (max-width:900px){
@@ -368,7 +383,7 @@ footer{
       <span class="sparkle">✦</span>
     </div>
     <div>
-      <span class="tag-line">CONSULTANT PROFILE</span>
+      <span class="tag-bar">CONSULTANT PROFILE</span>
       <h2>Yuliana Yaroshevich</h2>
       <div class="role">FOUNDER &amp; HOSPITALITY OPERATIONS SPECIALIST</div>
       <p>My background spans hotel operations, restaurant management and service consulting. I help venues step away from constant fire-fighting by engineering clear, reliable operational frameworks.</p>
