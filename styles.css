@@ -61,6 +61,7 @@ header{position:sticky;top:0;z-index:100;background:var(--cream);border-bottom:1
 }
 .btn-lime:hover{transform:translate(-2px,-2px);box-shadow:5px 5px 0 var(--dark)}
 
+
 /* FIX: мобильная шапка — перестройка */
 @media (max-width:780px){
   .nav{flex-wrap:wrap;gap:10px;padding:12px 0}
